@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioHome: Life Support for Deep Space</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-overlay">
+            <div id="title-screen" class="screen active">
+                <h1>BioHome: Life Support for Deep Space</h1>
+                <p>NASA Space Apps Challenge 2025</p>
+                <button id="start-game">Start Mission</button>
+                <button id="view-leaderboard">Leaderboard</button>
+            </div>
+            
+            <div id="build-screen" class="screen">
+                <!-- Left Info Panel -->
+                <div id="info-panel">
+                    <div id="build-header">
+                        <h2>🚀 Earth Configuration</h2>
+                        <div id="cost-display">Total Cost: $800M</div>
+                        <div id="mass-display">Total Mass: 0 tons</div>
+                    </div>
+                    
+                    <div id="crew-selection">
+                        <h3>👥 Crew Selection (1-6 members)</h3>
+                        <div id="crew-list"></div>
+                        <button id="add-crew">+ Add Crew Member</button>
+                    </div>
+                    
+                    <div id="hover-info">
+                        <h3>ℹ️ Information</h3>
+                        <div id="hover-details">Hover over components for details</div>
+                    </div>
+                </div>
+                
+                <!-- Right Component Palette -->
+                <div id="component-palette">
+                    <div id="palette-header">
+                        <h3>🔧 Components</h3>
+                        <button id="launch-button" disabled>🚀 Launch Mission</button>
+                    </div>
+                    
+                    <div class="component-category">
+                        <h4>🌱 Life Support</h4>
+                        <div class="component-item" data-type="algae-small" data-info="Small algae bioreactor. Produces 0.0372 mol O2/hour. Energy: 0.5 kWh/day. Cost: $5M">
+                            <div class="component-preview" id="preview-algae-small"></div>
+                            <div class="component-details">
+                                <div class="component-name">Algae Small</div>
+                                <div class="component-cost">$5M</div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-item" data-type="algae-large" data-info="Large algae bioreactor. Produces 0.0745 mol O2/hour. Energy: 1 kWh/day. Cost: $7M">
+                            <div class="component-preview" id="preview-algae-large"></div>
+                            <div class="component-details">
+                                <div class="component-name">Algae Large</div>
+                                <div class="component-cost">$7M</div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-item" data-type="hydroponics" data-info="Hydroponic food production. 77 kcal/day. Water: 0.47L/day. Energy: 0.047 kWh/day. Cost: $2M">
+                            <div class="component-preview" id="preview-hydroponics"></div>
+                            <div class="component-details">
+                                <div class="component-name">Hydroponics</div>
+                                <div class="component-cost">$2M</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="component-category">
+                        <h4>⚡ Power & Water</h4>
+                        <div class="component-item" data-type="water-recycler" data-info="Water recycling system. 93-98% recovery. Energy: 0.2 kWh/L. Cost: $3M">
+                            <div class="component-preview" id="preview-water-recycler"></div>
+                            <div class="component-details">
+                                <div class="component-name">Water Recycler</div>
+                                <div class="component-cost">$3M</div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-item" data-type="solar-panels" data-info="Solar power generation. 0.5 kWh/m²/day. Cost: $1M/m²">
+                            <div class="component-preview" id="preview-solar-panels"></div>
+                            <div class="component-details">
+                                <div class="component-name">Solar Panels</div>
+                                <div class="component-cost">$1M/m²</div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-item" data-type="food-processor" data-info="Microbial food processor. 100g protein/day. Energy: 0.3 kWh. Cost: $4M">
+                            <div class="component-preview" id="preview-food-processor"></div>
+                            <div class="component-details">
+                                <div class="component-name">Food Processor</div>
+                                <div class="component-cost">$4M</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="component-category">
+                        <h4>🌡️ Environmental</h4>
+                        <div class="component-item" data-type="thermal-control" data-info="Thermal control system. Maintains 18-27°C. Energy: 0.1 kWh/°C. Cost: $2M">
+                            <div class="component-preview" id="preview-thermal-control"></div>
+                            <div class="component-details">
+                                <div class="component-name">Thermal Control</div>
+                                <div class="component-cost">$2M</div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-item" data-type="humidity-reg" data-info="Humidity regulator. 25-75% RH. Energy: 0.05 kWh. Cost: $1.5M">
+                            <div class="component-preview" id="preview-humidity-reg"></div>
+                            <div class="component-details">
+                                <div class="component-name">Humidity Reg</div>
+                                <div class="component-cost">$1.5M</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="component-category">
+                        <h4>👨‍🚀 Crew & Research</h4>
+                        <div class="component-item" data-type="crew-quarters" data-info="Crew living quarters. 10m³ min/crew. Cost: $10M/crew">
+                            <div class="component-preview" id="preview-crew-quarters"></div>
+                            <div class="component-details">
+                                <div class="component-name">Crew Quarters</div>
+                                <div class="component-cost">$10M/crew</div>
+                            </div>
+                        </div>
+                        
+                        <div class="component-item" data-type="experiment-module" data-info="Bio-experiment module. 1 experiment/day. Energy: 0.2 kWh. Cost: $3M">
+                            <div class="component-preview" id="preview-experiment-module"></div>
+                            <div class="component-details">
+                                <div class="component-name">Experiment Module</div>
+                                <div class="component-cost">$3M</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="simulation-screen" class="screen">
+                <div id="simulation-header">
+                    <h2>Mars Journey Simulation</h2>
+                    <div id="time-controls">
+                        <label>Time Speed:</label>
+                        <input type="range" id="time-speed" min="1" max="10" value="1">
+                        <span id="time-display">Day 1</span>
+                    </div>
+                </div>
+                
+                <div id="resource-gauges">
+                    <div class="gauge">
+                        <div class="gauge-label">Oxygen</div>
+                        <div class="gauge-circle" id="o2-gauge">
+                            <div class="gauge-value">21%</div>
+                        </div>
+                    </div>
+                    <div class="gauge">
+                        <div class="gauge-label">CO2</div>
+                        <div class="gauge-circle" id="co2-gauge">
+                            <div class="gauge-value">0.3%</div>
+                        </div>
+                    </div>
+                    <div class="gauge">
+                        <div class="gauge-label">Food</div>
+                        <div class="gauge-circle" id="food-gauge">
+                            <div class="gauge-value">2500 kcal</div>
+                        </div>
+                    </div>
+                    <div class="gauge">
+                        <div class="gauge-label">Water</div>
+                        <div class="gauge-circle" id="water-gauge">
+                            <div class="gauge-value">2.5L</div>
+                        </div>
+                    </div>
+                    <div class="gauge">
+                        <div class="gauge-label">Energy</div>
+                        <div class="gauge-circle" id="energy-gauge">
+                            <div class="gauge-value">7.5 kWh</div>
+                        </div>
+                    </div>
+                    <div class="gauge">
+                        <div class="gauge-label">Health</div>
+                        <div class="gauge-circle" id="health-gauge">
+                            <div class="gauge-value">100%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="crew-controls">
+                    <h3>Crew Management</h3>
+                    <div id="crew-dots"></div>
+                    <button id="spacewalk-button" disabled>Spacewalk (Engineer Only)</button>
+                    <div id="spacewalk-overlay" style="display: none;">
+                        <div id="spacewalk-timer">Time Remaining: 120s</div>
+                        <div id="spacewalk-health">Health: 100%</div>
+                        <button id="return-spacewalk">Return to Ship</button>
+                    </div>
+                </div>
+                
+                <div id="experiment-progress">
+                    <h3>Bio-Experiments</h3>
+                    <div id="experiment-list"></div>
+                </div>
+                
+                <div id="event-log">
+                    <h3>Mission Log</h3>
+                    <div id="log-entries"></div>
+                </div>
+            </div>
+            
+            <div id="game-over-screen" class="screen">
+                <h2 id="game-over-title">Mission Complete!</h2>
+                <div id="final-stats"></div>
+                <button id="submit-score">Submit Score</button>
+                <button id="restart-game">New Mission</button>
+            </div>
+            
+            <div id="leaderboard-screen" class="screen">
+                <h2>Leaderboard</h2>
+                <div id="leaderboard-list"></div>
+                <button id="back-to-menu">Back to Menu</button>
+            </div>
+        </div>
+        
+        <div id="p5-canvas-container"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
