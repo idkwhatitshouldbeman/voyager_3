@@ -43,97 +43,105 @@
                 <div id="component-palette">
                     <div id="palette-header">
                         <h3>🔧 Components</h3>
-                        <button id="launch-button" disabled>🚀 Launch Mission</button>
+                        <button id="launch-button" disabled>🚀 Launch</button>
                     </div>
                     
                     <div class="component-category">
                         <h4>🌱 Life Support</h4>
-                        <div class="component-item" data-type="algae-small" data-info="Small algae bioreactor. Produces 0.0372 mol O2/hour. Energy: 0.5 kWh/day. Cost: $5M">
-                            <div class="component-preview" id="preview-algae-small"></div>
-                            <div class="component-details">
-                                <div class="component-name">Algae Small</div>
-                                <div class="component-cost">$5M</div>
+                        <div class="component-scroll-container">
+                            <div class="component-item" data-type="algae-small" data-info="Small algae bioreactor. Produces 0.0372 mol O2/hour. Energy: 0.5 kWh/day. Cost: $5M">
+                                <div class="component-preview" id="preview-algae-small"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Algae Small</div>
+                                    <div class="component-cost">$5M</div>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="component-item" data-type="algae-large" data-info="Large algae bioreactor. Produces 0.0745 mol O2/hour. Energy: 1 kWh/day. Cost: $7M">
-                            <div class="component-preview" id="preview-algae-large"></div>
-                            <div class="component-details">
-                                <div class="component-name">Algae Large</div>
-                                <div class="component-cost">$7M</div>
+                            
+                            <div class="component-item" data-type="algae-large" data-info="Large algae bioreactor. Produces 0.0745 mol O2/hour. Energy: 1 kWh/day. Cost: $7M">
+                                <div class="component-preview" id="preview-algae-large"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Algae Large</div>
+                                    <div class="component-cost">$7M</div>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="component-item" data-type="hydroponics" data-info="Hydroponic food production. 77 kcal/day. Water: 0.47L/day. Energy: 0.047 kWh/day. Cost: $2M">
-                            <div class="component-preview" id="preview-hydroponics"></div>
-                            <div class="component-details">
-                                <div class="component-name">Hydroponics</div>
-                                <div class="component-cost">$2M</div>
+                            
+                            <div class="component-item" data-type="hydroponics" data-info="Hydroponic food production. 77 kcal/day. Water: 0.47L/day. Energy: 0.047 kWh/day. Cost: $2M">
+                                <div class="component-preview" id="preview-hydroponics"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Hydroponics</div>
+                                    <div class="component-cost">$2M</div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     
                     <div class="component-category">
                         <h4>⚡ Power & Water</h4>
-                        <div class="component-item" data-type="water-recycler" data-info="Water recycling system. 93-98% recovery. Energy: 0.2 kWh/L. Cost: $3M">
-                            <div class="component-preview" id="preview-water-recycler"></div>
-                            <div class="component-details">
-                                <div class="component-name">Water Recycler</div>
-                                <div class="component-cost">$3M</div>
+                        <div class="component-scroll-container">
+                            <div class="component-item" data-type="water-recycler" data-info="Water recycling system. 93-98% recovery. Energy: 0.2 kWh/L. Cost: $3M">
+                                <div class="component-preview" id="preview-water-recycler"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Water Recycler</div>
+                                    <div class="component-cost">$3M</div>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="component-item" data-type="solar-panels" data-info="Solar power generation. 0.5 kWh/m²/day. Cost: $1M/m²">
-                            <div class="component-preview" id="preview-solar-panels"></div>
-                            <div class="component-details">
-                                <div class="component-name">Solar Panels</div>
-                                <div class="component-cost">$1M/m²</div>
+                            
+                            <div class="component-item" data-type="solar-panels" data-info="Solar power generation. 0.5 kWh/m²/day. Cost: $1M/m²">
+                                <div class="component-preview" id="preview-solar-panels"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Solar Panels</div>
+                                    <div class="component-cost">$1M/m²</div>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="component-item" data-type="food-processor" data-info="Microbial food processor. 100g protein/day. Energy: 0.3 kWh. Cost: $4M">
-                            <div class="component-preview" id="preview-food-processor"></div>
-                            <div class="component-details">
-                                <div class="component-name">Food Processor</div>
-                                <div class="component-cost">$4M</div>
+                            
+                            <div class="component-item" data-type="food-processor" data-info="Microbial food processor. 100g protein/day. Energy: 0.3 kWh. Cost: $4M">
+                                <div class="component-preview" id="preview-food-processor"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Food Processor</div>
+                                    <div class="component-cost">$4M</div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     
                     <div class="component-category">
                         <h4>🌡️ Environmental</h4>
-                        <div class="component-item" data-type="thermal-control" data-info="Thermal control system. Maintains 18-27°C. Energy: 0.1 kWh/°C. Cost: $2M">
-                            <div class="component-preview" id="preview-thermal-control"></div>
-                            <div class="component-details">
-                                <div class="component-name">Thermal Control</div>
-                                <div class="component-cost">$2M</div>
+                        <div class="component-scroll-container">
+                            <div class="component-item" data-type="thermal-control" data-info="Thermal control system. Maintains 18-27°C. Energy: 0.1 kWh/°C. Cost: $2M">
+                                <div class="component-preview" id="preview-thermal-control"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Thermal Control</div>
+                                    <div class="component-cost">$2M</div>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="component-item" data-type="humidity-reg" data-info="Humidity regulator. 25-75% RH. Energy: 0.05 kWh. Cost: $1.5M">
-                            <div class="component-preview" id="preview-humidity-reg"></div>
-                            <div class="component-details">
-                                <div class="component-name">Humidity Reg</div>
-                                <div class="component-cost">$1.5M</div>
+                            
+                            <div class="component-item" data-type="humidity-reg" data-info="Humidity regulator. 25-75% RH. Energy: 0.05 kWh. Cost: $1.5M">
+                                <div class="component-preview" id="preview-humidity-reg"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Humidity Reg</div>
+                                    <div class="component-cost">$1.5M</div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     
                     <div class="component-category">
                         <h4>👨‍🚀 Crew & Research</h4>
-                        <div class="component-item" data-type="crew-quarters" data-info="Crew living quarters. 10m³ min/crew. Cost: $10M/crew">
-                            <div class="component-preview" id="preview-crew-quarters"></div>
-                            <div class="component-details">
-                                <div class="component-name">Crew Quarters</div>
-                                <div class="component-cost">$10M/crew</div>
+                        <div class="component-scroll-container">
+                            <div class="component-item" data-type="crew-quarters" data-info="Crew living quarters. 10m³ min/crew. Cost: $10M/crew">
+                                <div class="component-preview" id="preview-crew-quarters"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Crew Quarters</div>
+                                    <div class="component-cost">$10M/crew</div>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="component-item" data-type="experiment-module" data-info="Bio-experiment module. 1 experiment/day. Energy: 0.2 kWh. Cost: $3M">
-                            <div class="component-preview" id="preview-experiment-module"></div>
-                            <div class="component-details">
-                                <div class="component-name">Experiment Module</div>
-                                <div class="component-cost">$3M</div>
+                            
+                            <div class="component-item" data-type="experiment-module" data-info="Bio-experiment module. 1 experiment/day. Energy: 0.2 kWh. Cost: $3M">
+                                <div class="component-preview" id="preview-experiment-module"></div>
+                                <div class="component-details">
+                                    <div class="component-name">Experiment Module</div>
+                                    <div class="component-cost">$3M</div>
+                                </div>
                             </div>
                         </div>
                     </div>
