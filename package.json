@@ -1,0 +1,25 @@
+{
+  "name": "biohome-space-simulation",
+  "version": "1.0.0",
+  "description": "BioHome: Life Support for Deep Space - NASA Space Apps Challenge 2025",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static site - no build required'",
+    "start": "echo 'Static site - no start required'"
+  },
+  "keywords": [
+    "nasa",
+    "space",
+    "simulation",
+    "life-support",
+    "mars",
+    "biohome"
+  ],
+  "author": "NASA Space Apps Challenge 2025",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/idkwhatitshouldbeman/voyager_3.git"
+  },
+  "homepage": "https://voyager-3.netlify.app"
+}

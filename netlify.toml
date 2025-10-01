@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "echo 'Static site - no build required'"
+  command = ""
 
 [[headers]]
   for = "/*"
@@ -24,6 +24,3 @@
   for = "*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
-
-[build.environment]
-  NODE_VERSION = "18"
