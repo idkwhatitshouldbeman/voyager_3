@@ -4,7 +4,7 @@
   "description": "BioHome: Life Support for Deep Space - NASA Space Apps Challenge 2025",
   "main": "index.html",
   "scripts": {
-    "build": "echo 'Static site - no build required'",
+    "build": "node build.js",
     "start": "echo 'Static site - no start required'"
   },
   "keywords": [
