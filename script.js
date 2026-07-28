@@ -757,7 +757,7 @@ class BioHomeGame {
                 this.drawHydroponics(p, x, y, width, height, blockSize);
                 break;
             case 'water-recycler':
-                this.drawWaterRecycler(p, x, y, width, height, blockSize);
+                this.drawWaterRecycler(p, component, x, y, width, height, blockSize);
                 break;
             case 'solar-panels':
                 this.drawSolarPanels(p, x, y, width, height, blockSize);
@@ -883,7 +883,7 @@ class BioHomeGame {
         p.rect(x, y, width, height);
     }
     
-    drawWaterRecycler(p, x, y, width, height, blockSize) {
+    drawWaterRecycler(p, component, x, y, width, height, blockSize) {
         // Main body - dark blue
         p.fill('#000044');
         p.rect(x, y, width, height);

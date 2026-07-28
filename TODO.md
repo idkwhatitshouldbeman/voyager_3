@@ -27,7 +27,7 @@
 
 #### Backend Integration
 - [ ] Integrate Supabase leaderboard with anonymous auth
-- [ ] Set up database with provided password: nPfjcPnG4ccAql5D
+- [ ] Set up database with the provided password (store it in an environment variable / secrets manager, never commit it)
 
 #### Testing & Deployment
 - [ ] Test performance, fix bugs, optimize for 60 FPS
